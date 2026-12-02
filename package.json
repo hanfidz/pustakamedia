@@ -1,0 +1,23 @@
+{
+  "name": "pustaka-media-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Online Library (Galeri Gambar, Soundtrack Lagu, Buku/Dokumen PDF) with Neon PostgreSQL & Cloudflare R2, deployed on Cloudflare Workers",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "dev:node": "node --env-file-if-exists=.env src/node-server.mjs",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "db:seed": "node --env-file-if-exists=.env scripts/seed.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "npx wrangler deploy"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "hono": "^4.7.10"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^1.14.1",
+    "wrangler": "^4.14.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pustaka-media-library",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-04-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "pustaka-media-r2"
+    }
+  ],
+  "vars": {
+    "APP_NAME": "Pustaka Digital",
+    "SUPERADMIN_EMAIL": "admin@pustaka.local"
+  }
+}
